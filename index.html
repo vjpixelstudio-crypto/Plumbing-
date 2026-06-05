@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RapidFlow Plumbing | Fast. Licensed. 24/7.</title>
+<meta name="description" content="Licensed plumbers providing emergency repairs, drain cleaning, leak detection, water heater installation. 24/7 available. Free estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --ink:#060d1a;
+  --ink2:#0f1e35;
+  --royal:#1248d1;
+  --royal2:#1a5af0;
+  --ice:#d6eaff;
+  --aqua:#00d4ff;
+  --paper:#f6f8fd;
+  --mist:#e8eef8;
+  --fog:#8fa3c0;
+  --ember:#ff5c2b;
+  --em2:#ff8a65;
+  --white:#ffffff;
+  --r:14px;
+  --r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;font-size:16px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ─── UTILITY ─── */
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--royal);background:rgba(18,72,209,.1);border:1px solid rgba(18,72,209,.2);padding:6px 14px;border-radius:100px}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--aqua);flex-shrink:0;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h2{font-family:'Clash Display',sans-serif;font-weight:700;font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.1;letter-spacing:-.02em}
+h3{font-family:'Clash Display',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+.lead{color:var(--fog);font-size:1rem;line-height:1.75;font-weight:300;max-width:560px}
+.sec{padding:72px 0}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:var(--r);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.97rem;border:none;cursor:pointer;transition:all .22s;text-decoration:none;white-space:nowrap}
+.btn-solid{background:var(--royal2);color:#fff}
+.btn-solid:hover{background:var(--aqua);color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,212,255,.3)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.btn-ghost:hover{border-color:var(--aqua);color:var(--aqua)}
+.btn-ember{background:var(--ember);color:#fff}
+.btn-ember:hover{background:var(--em2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,92,43,.35)}
+.btn-full{width:100%}
+
+/* ─── TOPBAR ─── */
+.topbar{background:var(--ember);color:#fff;text-align:center;padding:10px 20px;font-size:.85rem;font-weight:600;line-height:1.5}
+.topbar a{color:#fff;text-decoration:underline;font-weight:800}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(6,13,26,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding:0 20px;height:66px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{font-family:'Clash Display',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--royal2),var(--aqua));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.logo em{color:var(--aqua);font-style:normal}
+.nav-links{display:none;list-style:none;gap:28px}
+.nav-links a{color:rgba(255,255,255,.65);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--aqua)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-phone{color:#fff;font-weight:700;font-size:.9rem;display:none}
+@media(min-width:640px){.nav-phone{display:block}}
+@media(min-width:960px){.nav-links{display:flex}}
+
+/* ─── HERO ─── */
+.hero{
+  background:var(--ink);
+  min-height:100svh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:40px 0 60px;
+}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:min(600px,90vw);aspect-ratio:1;background:radial-gradient(circle,rgba(18,72,209,.25) 0%,transparent 65%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-15%;left:-5%;width:min(400px,60vw);aspect-ratio:1;background:radial-gradient(circle,rgba(0,212,255,.1) 0%,transparent 65%);pointer-events:none}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 20px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--aqua);padding:8px 16px;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.hero-badge span{width:7px;height:7px;border-radius:50%;background:var(--aqua);animation:blink 1.8s infinite;flex-shrink:0}
+.hero h1{font-family:'Clash Display',sans-serif;font-weight:700;font-size:clamp(2.4rem,8vw,4.2rem);color:#fff;line-height:1.07;letter-spacing:-.03em;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--aqua),#7eb8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--fog);font-size:1.05rem;line-height:1.75;font-weight:300;margin-bottom:32px;max-width:580px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px}
+.hero-btns .btn{flex:1;min-width:160px;max-width:220px}
+.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.06);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hstat{padding:20px 12px;text-align:center;background:rgba(255,255,255,.03)}
+.hstat-n{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:700;color:var(--aqua);letter-spacing:-.02em}
+.hstat-l{font-size:.7rem;color:var(--fog);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{background:var(--mist);border-top:1px solid rgba(18,72,209,.1);border-bottom:1px solid rgba(18,72,209,.1);padding:18px 0;overflow:hidden}
+.trust-track{display:flex;gap:40px;align-items:center;animation:scroll-x 24s linear infinite;width:max-content}
+@keyframes scroll-x{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.trust-item{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:.85rem;font-weight:600;white-space:nowrap}
+.trust-item span{font-size:1rem}
+
+/* ─── SERVICES ─── */
+#services{background:#fff}
+.section-head{margin-bottom:40px}
+.section-head .tag{margin-bottom:14px}
+.section-head h2{margin-bottom:10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.scard{
+  background:var(--paper);border:1.5px solid var(--mist);border-radius:var(--r2);
+  padding:26px;transition:all .3s;cursor:default;position:relative;overflow:hidden;
+}
+.scard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--royal2),var(--aqua));opacity:0;transition:opacity .3s;z-index:0}
+.scard:hover{border-color:var(--royal2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(18,72,209,.13)}
+.scard:hover::after{opacity:.04}
+.scard>*{position:relative;z-index:1}
+.scard-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--royal2),var(--aqua));
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  margin-bottom:16px;transition:transform .3s;
+}
+.scard:hover .scard-icon{transform:scale(1.08) rotate(-5deg)}
+.scard h3{color:var(--ink);margin-bottom:8px}
+.scard p{color:var(--fog);font-size:.9rem;line-height:1.65;font-weight:300}
+
+/* ─── PROCESS ─── */
+#process{background:var(--ink)}
+#process h2{color:#fff}
+#process .lead{margin-bottom:40px}
+.pgrid{display:grid;gap:24px}
+@media(min-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pstep{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r2);padding:26px;position:relative;overflow:hidden;
+}
+.pstep::before{content:attr(data-n);position:absolute;right:16px;top:10px;font-family:'Clash Display',sans-serif;font-size:4rem;font-weight:700;color:rgba(255,255,255,.04);line-height:1;letter-spacing:-.04em}
+.pstep-icon{font-size:1.8rem;margin-bottom:14px}
+.pstep h3{color:#fff;margin-bottom:8px}
+.pstep p{color:var(--fog);font-size:.88rem;line-height:1.65;font-weight:300}
+
+/* ─── WHY ─── */
+#why{background:var(--paper)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:40px}
+.wcard{display:flex;gap:16px;padding:22px;background:#fff;border:1.5px solid var(--mist);border-radius:var(--r2);transition:all .3s}
+.wcard:hover{border-color:rgba(18,72,209,.25);box-shadow:0 8px 28px rgba(18,72,209,.08);transform:translateX(4px)}
+.wcard-icon{width:46px;height:46px;background:var(--ice);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.wcard-text h3{color:var(--ink);margin-bottom:5px}
+.wcard-text p{color:var(--fog);font-size:.88rem;line-height:1.65;font-weight:300}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--ink2)}
+#testimonials h2{color:#fff}
+#testimonials .lead{margin-bottom:40px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.tcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:24px;transition:all .3s}
+.tcard:hover{background:rgba(18,72,209,.12);border-color:rgba(18,72,209,.3)}
+.stars{color:#fbbf24;font-size:.9rem;margin-bottom:14px;letter-spacing:.05em}
+.ttext{color:rgba(255,255,255,.7);line-height:1.75;font-size:.93rem;font-style:italic;margin-bottom:18px;font-weight:300}
+.tauthor{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.tavatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--royal2),var(--aqua));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0;font-family:'Clash Display',sans-serif}
+.tname{color:#fff;font-weight:700;font-size:.9rem}
+.tloc{color:var(--fog);font-size:.77rem;margin-top:1px}
+
+/* ─── AREA ─── */
+#area{background:#fff}
+.area-grid{display:grid;gap:32px;margin-top:40px}
+@media(min-width:768px){.area-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.area-map{background:var(--ink);border-radius:var(--r2);padding:40px 28px;text-align:center;border:1.5px solid rgba(18,72,209,.25);position:relative;overflow:hidden}
+.area-map-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(0,212,255,.08),transparent 70%);pointer-events:none}
+.area-map-icon{font-size:3.5rem;margin-bottom:14px;position:relative}
+.area-map-title{font-family:'Clash Display',sans-serif;font-size:1.2rem;color:#fff;margin-bottom:8px}
+.area-map-sub{color:var(--fog);font-size:.88rem;line-height:1.6;font-weight:300;margin-bottom:20px}
+.area-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.area-tag{background:rgba(18,72,209,.15);border:1px solid rgba(18,72,209,.25);color:rgba(255,255,255,.75);padding:6px 14px;border-radius:100px;font-size:.8rem;font-weight:500}
+.area-right h3{font-family:'Clash Display',sans-serif;font-size:1.4rem;color:var(--ink);margin-bottom:14px}
+.area-right p{color:var(--fog);line-height:1.75;font-size:.95rem;margin-bottom:20px;font-weight:300}
+.area-list{display:flex;flex-direction:column;gap:8px}
+.area-item{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--paper);border-radius:10px;font-size:.9rem;font-weight:600;color:var(--ink);border:1.5px solid var(--mist)}
+.area-item::before{content:'📍';font-size:.9rem}
+
+/* ─── ABOUT ─── */
+#about{background:var(--paper)}
+.about-grid{display:grid;gap:40px;margin-top:40px}
+@media(min-width:768px){.about-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.about-visual{background:var(--ink);border-radius:var(--r2);padding:40px 24px;text-align:center;border:1.5px solid rgba(18,72,209,.2);position:relative;overflow:hidden}
+.about-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(18,72,209,.2),transparent 60%);pointer-events:none}
+.about-icon{font-size:4rem;margin-bottom:16px;position:relative}
+.about-vtag{font-family:'Clash Display',sans-serif;font-weight:700;color:#fff;font-size:1.15rem;margin-bottom:5px}
+.about-vsub{color:var(--aqua);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.about-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.abadge{background:rgba(18,72,209,.18);border:1px solid rgba(18,72,209,.3);color:rgba(255,255,255,.85);padding:7px 14px;border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:.03em}
+.about-text h2{margin-bottom:14px}
+.about-text p{color:var(--fog);line-height:1.78;margin-bottom:14px;font-size:.96rem;font-weight:300}
+.alist{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.alist li{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:.93rem;font-weight:500;padding:10px 14px;background:#fff;border-radius:9px;border:1.5px solid var(--mist);margin-bottom:6px}
+.alist li::before{content:'✓';color:var(--royal2);font-weight:800;font-size:.95rem;flex-shrink:0}
+
+/* ─── FAQ ─── */
+#faq{background:#fff}
+.faq-wrap{max-width:720px;margin:40px auto 0;display:flex;flex-direction:column;gap:6px}
+.fitem{border-radius:12px;overflow:hidden;border:1.5px solid var(--mist);background:var(--paper)}
+.fq{width:100%;text-align:left;background:none;border:none;padding:18px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.97rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4;transition:color .2s}
+.fq:hover{color:var(--royal2)}
+.ficon{width:26px;height:26px;border-radius:50%;background:var(--ice);display:flex;align-items:center;justify-content:center;color:var(--royal2);font-size:1rem;flex-shrink:0;transition:all .3s;font-weight:700}
+.fa{padding:0 20px;max-height:0;overflow:hidden;transition:all .35s ease;color:var(--fog);line-height:1.75;font-size:.93rem;font-weight:300}
+.fitem.open .fa{max-height:240px;padding-bottom:20px}
+.fitem.open .fq{color:var(--royal2)}
+.fitem.open .ficon{transform:rotate(45deg);background:var(--royal2);color:#fff}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--ink)}
+#contact h2{color:#fff}
+#contact .lead{margin-bottom:40px}
+.cgrid{display:grid;gap:32px}
+@media(min-width:768px){.cgrid{grid-template-columns:1fr 1.1fr;align-items:start}}
+.cinfo{display:flex;flex-direction:column;gap:12px}
+.iitem{display:flex;gap:14px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;align-items:flex-start}
+.iicon{width:44px;height:44px;background:linear-gradient(135deg,var(--royal2),var(--aqua));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ilabel{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--fog);font-weight:600;margin-bottom:3px}
+.ival{font-weight:700;color:#fff;font-size:.95rem;line-height:1.5}
+.ival a{color:#fff;transition:color .2s}
+.ival a:hover{color:var(--aqua)}
+.ival-note{color:var(--aqua);font-size:.83rem;font-weight:500}
+.cform{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r2);padding:28px}
+.ftitle{font-family:'Clash Display',sans-serif;font-weight:600;font-size:1.3rem;color:#fff;margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.75rem;font-weight:700;color:var(--fog);margin-bottom:6px;text-transform:uppercase;letter-spacing:.07em}
+.fg input,.fg textarea,.fg select{
+  width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:9px;padding:13px 15px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.97rem;color:#fff;outline:none;transition:border-color .2s;-webkit-appearance:none;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.25)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(0,212,255,.1)}
+.fg select option{background:var(--ink);color:#fff}
+.fg textarea{resize:vertical;min-height:96px}
+.fsub{
+  width:100%;background:linear-gradient(135deg,var(--royal2),var(--aqua));color:#fff;
+  border:none;border-radius:11px;padding:15px;font-family:'Clash Display',sans-serif;
+  font-weight:600;font-size:1.1rem;cursor:pointer;transition:all .25s;letter-spacing:.02em;
+}
+.fsub:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,212,255,.25)}
+.map-ph{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.15);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;color:var(--fog);font-size:.88rem;margin-top:12px;text-align:center;padding:16px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink2);border-top:1px solid rgba(255,255,255,.06);padding:56px 0 24px}
+.fg-main{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+@media(min-width:720px){.fg-main{grid-template-columns:2fr 1fr 1fr 1fr}}
+.fbrand .logo{margin-bottom:12px}
+.fbrand p{color:var(--fog);font-size:.87rem;line-height:1.7;font-weight:300;max-width:260px;margin-bottom:18px}
+.fsoc{display:flex;gap:8px}
+.fsoc a{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--fog);font-size:.82rem;font-weight:700;transition:all .2s}
+.fsoc a:hover{background:var(--royal2);border-color:var(--royal2);color:#fff}
+.fcol h4{font-family:'Clash Display',sans-serif;font-weight:600;color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:.01em}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.fcol ul li a{color:var(--fog);font-size:.87rem;font-weight:300;transition:color .2s;display:block;padding:2px 0}
+.fcol ul li a:hover{color:var(--aqua)}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:20px}
+.fcopy{color:var(--fog);font-size:.82rem}
+.fcopy strong{color:var(--aqua)}
+
+/* ─── WHATSAPP ─── */
+.wa-btn{position:fixed;bottom:20px;right:16px;z-index:999;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.45);animation:bob 3s ease-in-out infinite;text-decoration:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wa-btn:hover{transform:scale(1.12)!important}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
+.reveal-l.on{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal-r.on{opacity:1;transform:translateX(0)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🚨 Plumbing Emergency? We're available 24/7 — <a href="tel:+10000000000">Call (000) 000-0000 now</a></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><div class="logo-mark">🔧</div>Rapid<em>Flow</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+10000000000" class="nav-phone">📞 (000) 000-0000</a>
+    <a href="#contact" class="btn btn-solid" style="padding:11px 18px;font-size:.85rem">Free Estimate</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span>Licensed &amp; Insured Plumbers</div>
+    <h1>Fast, Reliable Plumbing <em>Solutions</em></h1>
+    <p class="hero-sub">Emergency repairs, drain cleaning, leak detection, water heater installation, and more — available 24 hours a day, 7 days a week.</p>
+    <div class="hero-btns">
+      <a href="tel:+10000000000" class="btn btn-ember">📞 Call Now</a>
+      <a href="#contact" class="btn btn-ghost">Get Free Estimate</a>
+    </div>
+    <div class="hero-proof">
+      <div class="hstat"><div class="hstat-n">500+</div><div class="hstat-l">Happy Clients</div></div>
+      <div class="hstat"><div class="hstat-n">15+</div><div class="hstat-l">Yrs Experience</div></div>
+      <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Emergency</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SCROLL BAR -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <div class="trust-item"><span>✅</span> Licensed &amp; Bonded</div>
+    <div class="trust-item"><span>⚡</span> 60-Min Emergency Response</div>
+    <div class="trust-item"><span>💲</span> Upfront Pricing — No Surprises</div>
+    <div class="trust-item"><span>⭐</span> 5-Star Rated Locally</div>
+    <div class="trust-item"><span>🛡️</span> 1-Year Workmanship Warranty</div>
+    <div class="trust-item"><span>🏅</span> Fully Insured Technicians</div>
+    <div class="trust-item"><span>🌙</span> No Extra Charge Nights &amp; Weekends</div>
+    <!-- dupe for infinite scroll -->
+    <div class="trust-item"><span>✅</span> Licensed &amp; Bonded</div>
+    <div class="trust-item"><span>⚡</span> 60-Min Emergency Response</div>
+    <div class="trust-item"><span>💲</span> Upfront Pricing — No Surprises</div>
+    <div class="trust-item"><span>⭐</span> 5-Star Rated Locally</div>
+    <div class="trust-item"><span>🛡️</span> 1-Year Workmanship Warranty</div>
+    <div class="trust-item"><span>🏅</span> Fully Insured Technicians</div>
+    <div class="trust-item"><span>🌙</span> No Extra Charge Nights &amp; Weekends</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services" style="background:#fff">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">What We Do</div>
+      <h2>Complete Plumbing Services</h2>
+      <p class="lead">From emergency burst pipes to full bathroom renovations — licensed, fast, and done right the first time.</p>
+    </div>
+    <div class="sgrid">
+      <div class="scard reveal"><div class="scard-icon">🚨</div><h3>Emergency Plumbing</h3><p>Burst pipes, flooding, sewer backups — we respond 24/7 with no extra charge for nights or weekends.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🔍</div><h3>Leak Detection</h3><p>Advanced camera and acoustic tech pinpoints leaks behind walls and underground before they cause costly damage.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🌀</div><h3>Drain Cleaning</h3><p>Stubborn clogs cleared fast with hydro-jetting and professional snaking — kitchen, bathroom, and floor drains.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🔩</div><h3>Pipe Repair &amp; Replacement</h3><p>Cracked, corroded, or broken pipes repaired using quality copper, PVC, and PEX materials.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🌡️</div><h3>Water Heater Installation</h3><p>Tank and tankless installation, repair, and replacement. Energy-efficient options to lower utility bills.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🛁</div><h3>Bathroom Plumbing</h3><p>Toilets, showers, tubs, sinks, and faucets. Full remodel plumbing installed right the first time.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🍳</div><h3>Kitchen Plumbing</h3><p>Garbage disposals, dishwashers, sinks, faucets, and full kitchen remodel plumbing from start to finish.</p></div>
+      <div class="scard reveal"><div class="scard-icon">🏚️</div><h3>Sewer Line Repair</h3><p>Trenchless repair options available to minimize yard disruption while restoring proper flow quickly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="process" style="background:var(--ink)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.25);color:var(--aqua)">How It Works</div>
+      <h2>From Call to Fixed in 4 Steps</h2>
+      <p class="lead">Simple, transparent, stress-free plumbing service every time.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pstep reveal" data-n="01"><div class="pstep-icon">📞</div><h3>Call or Book</h3><p>Call us or fill out the form. We confirm your appointment within minutes and give you an ETA.</p></div>
+      <div class="pstep reveal" data-n="02"><div class="pstep-icon">🚐</div><h3>We Arrive Fast</h3><p>Our uniformed technician arrives on time — within 60 minutes for emergencies, no extra charge.</p></div>
+      <div class="pstep reveal" data-n="03"><div class="pstep-icon">📋</div><h3>Upfront Quote</h3><p>We assess the issue and give you a clear written quote before touching anything. No pressure.</p></div>
+      <div class="pstep reveal" data-n="04"><div class="pstep-icon">✅</div><h3>Job Done Right</h3><p>We complete the work cleanly and efficiently, leaving your home spotless — backed by our warranty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="sec" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Why RapidFlow</div>
+      <h2>The Plumbing Team You Can Trust</h2>
+      <p class="lead">We've built our reputation on reliability, transparency, and quality that speaks for itself.</p>
+    </div>
+    <div class="wgrid">
+      <div class="wcard reveal"><div class="wcard-icon">🏅</div><div class="wcard-text"><h3>Licensed &amp; Insured</h3><p>All plumbers are fully licensed, bonded, and insured. Complete protection on every job.</p></div></div>
+      <div class="wcard reveal"><div class="wcard-icon">⚡</div><div class="wcard-text"><h3>24/7 Emergency</h3><p>Available day and night, weekends and holidays — no surcharges for after-hours calls.</p></div></div>
+      <div class="wcard reveal"><div class="wcard-icon">💲</div><div class="wcard-text"><h3>Upfront Pricing</h3><p>We quote before we start and stick to the number. No surprise charges — ever.</p></div></div>
+      <div class="wcard reveal"><div class="wcard-icon">👨‍🔧</div><div class="wcard-text"><h3>Experienced Team</h3><p>15+ years combined experience handling residential and commercial plumbing.</p></div></div>
+      <div class="wcard reveal"><div class="wcard-icon">🚀</div><div class="wcard-text"><h3>Fast Response</h3><p>We aim to arrive within 60 minutes for emergencies. Your time is valuable.</p></div></div>
+      <div class="wcard reveal"><div class="wcard-icon">⭐</div><div class="wcard-text"><h3>Satisfaction Guaranteed</h3><p>We stand behind every repair with a 1-year workmanship warranty.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testimonials" style="background:var(--ink2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2);color:var(--aqua)">Customer Reviews</div>
+      <h2 style="color:#fff">What Our Clients Say</h2>
+      <p class="lead">Real customers, real results — hear it from the people we've served.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Pipe burst at midnight and RapidFlow answered on the first ring. Their tech arrived in under an hour and had everything fixed by 2am. Absolutely saved us from major damage."</p><div class="tauthor"><div class="tavatar">JM</div><div><div class="tname">James Mitchell</div><div class="tloc">Homeowner · Downtown</div></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Called three plumbers before RapidFlow — nobody could find the leak. Their team pinpointed it with detection equipment in 20 minutes. Incredible, professional service."</p><div class="tauthor"><div class="tavatar">SR</div><div><div class="tname">Sarah Reynolds</div><div class="tloc">Homeowner · Westside</div></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Tankless water heater installed same day — fair quote, arrived on time, spotless work area. Hot water by the same evening. Will use again without question!"</p><div class="tauthor"><div class="tavatar">DK</div><div><div class="tname">David Kim</div><div class="tloc">Homeowner · Northview</div></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Bathroom remodel plumbing was flawless — coordinated perfectly with my contractor and passed inspection first try. Professional from start to finish."</p><div class="tauthor"><div class="tavatar">LT</div><div><div class="tname">Linda Torres</div><div class="tloc">Homeowner · Eastpark</div></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Came same day, cleared the drain, and spotted a hidden leak under the sink — fixed that too without being asked. Above and beyond every single time."</p><div class="tauthor"><div class="tavatar">MO</div><div><div class="tname">Marcus O'Brien</div><div class="tloc">Homeowner · Lakewood</div></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p class="ttext">"Best plumber we've ever used. Upfront pricing, zero upselling, clean work, explained everything. Our family will never call anyone else. Five stars isn't enough."</p><div class="tauthor"><div class="tavatar">AP</div><div><div class="tname">Angela Park</div><div class="tloc">Homeowner · Riverside</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="sec" id="area" style="background:#fff">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Coverage</div>
+      <h2>Serving Your Neighborhood</h2>
+      <p class="lead">Proudly serving local families and businesses — same-day service across the region.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area-map reveal-l">
+        <div class="area-map-glow"></div>
+        <div class="area-map-icon">🗺️</div>
+        <div class="area-map-title">30-Mile Service Radius</div>
+        <div class="area-map-sub">Same-day and emergency service available to all locations within our coverage zone.</div>
+        <div class="area-tags">
+          <span class="area-tag">Downtown</span><span class="area-tag">Northside</span>
+          <span class="area-tag">Westside</span><span class="area-tag">Eastpark</span>
+          <span class="area-tag">Lakewood</span><span class="area-tag">Riverside</span>
+          <span class="area-tag">Suburbs</span><span class="area-tag">+More</span>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <h3 style="margin-bottom:12px;font-family:'Clash Display',sans-serif;font-size:1.4rem;letter-spacing:-.01em">Local Experts, Always Nearby</h3>
+        <p>We cover the entire metro area and surrounding communities within a 30-mile radius. Our fleet of fully-equipped trucks means we're never far when you need us most.</p>
+        <div class="area-list">
+          <div class="area-item">Downtown &amp; City Center</div>
+          <div class="area-item">Northside &amp; Northview</div>
+          <div class="area-item">Westside &amp; West End</div>
+          <div class="area-item">Eastpark &amp; East District</div>
+          <div class="area-item">Lakewood &amp; Riverside</div>
+          <div class="area-item">All surrounding townships within 30 mi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-l">
+        <div class="about-icon">🔧</div>
+        <div class="about-vtag">RapidFlow Plumbing Services</div>
+        <div class="about-vsub">Serving Our Community Since 2009</div>
+        <div class="about-badges">
+          <span class="abadge">Licensed</span><span class="abadge">Insured</span>
+          <span class="abadge">Bonded</span><span class="abadge">5-Star Rated</span>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="tag" style="margin-bottom:14px">About Us</div>
+        <h2 style="margin-bottom:14px">Built on Trust, Driven by Excellence</h2>
+        <p>RapidFlow Plumbing was founded in 2009 with one mission: deliver fast, honest, high-quality plumbing to homeowners and businesses. Since then, we've completed thousands of jobs ranging from simple faucet repairs to complex sewer line replacements.</p>
+        <p>Every technician on our team is fully licensed, trained to the highest industry standards, and treats your home with respect. You'll always know what we're doing, why we're doing it, and what it costs — before we start.</p>
+        <ul class="alist">
+          <li>Over 15 years of plumbing expertise</li>
+          <li>500+ satisfied homeowners served</li>
+          <li>All work guaranteed and warrantied</li>
+          <li>Licensed in residential &amp; commercial</li>
+          <li>Locally owned and operated</li>
+          <li>Background-checked, uniformed techs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:var(--paper)">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center">
+      <div class="tag">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">Do you offer emergency plumbing services?<div class="ficon">+</div></button><div class="fa">Yes! We offer 24/7 emergency service with no extra charge for after-hours, weekends, or holidays. Call us any time — we dispatch a technician immediately.</div></div>
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">How quickly can you arrive?<div class="ficon">+</div></button><div class="fa">For emergencies, we aim to arrive within 60 minutes. For scheduled appointments, we offer morning and afternoon windows with a 30-minute courtesy call before arrival.</div></div>
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">Do you provide free estimates?<div class="ficon">+</div></button><div class="fa">Yes — free estimates for most jobs. Our technician assesses the issue and gives you a clear, upfront written quote before any work begins. No pressure, no obligation.</div></div>
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">Are your plumbers licensed and insured?<div class="ficon">+</div></button><div class="fa">Absolutely. All RapidFlow technicians are fully licensed, bonded, and insured. License numbers available on request. Your property is fully protected on every visit.</div></div>
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">What warranty do you offer on your work?<div class="ficon">+</div></button><div class="fa">All labor carries a 1-year workmanship warranty using manufacturer-warrantied parts. If anything isn't right after we leave, we return and fix it at no additional cost.</div></div>
+      <div class="fitem reveal"><button class="fq" onclick="tf(this)">What areas do you serve?<div class="ficon">+</div></button><div class="fa">We serve the city and all surrounding areas within a 30-mile radius. Call us to confirm coverage for your specific address — we're usually nearby.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag" style="background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2);color:var(--aqua)">Get In Touch</div>
+      <h2>Request a Free Estimate</h2>
+      <p class="lead">Fill out the form below or call us directly. We respond within 1 hour during business hours.</p>
+    </div>
+    <div class="cgrid">
+      <div class="cinfo reveal-l">
+        <div class="iitem"><div class="iicon">📞</div><div><div class="ilabel">Phone</div><div class="ival"><a href="tel:+10000000000">(000) 000-0000</a></div></div></div>
+        <div class="iitem"><div class="iicon">📧</div><div><div class="ilabel">Email</div><div class="ival"><a href="mailto:info@rapidflowplumbing.com">info@rapidflowplumbing.com</a></div></div></div>
+        <div class="iitem"><div class="iicon">⏰</div><div><div class="ilabel">Business Hours</div><div class="ival">Mon–Sat: 7am–8pm<br><span class="ival-note">Emergency line: 24/7</span></div></div></div>
+        <div class="iitem"><div class="iicon">📍</div><div><div class="ilabel">Service Area</div><div class="ival">Local City &amp; Surrounding Areas</div></div></div>
+        <a href="tel:+10000000000" class="btn btn-ember btn-full">📞 Call for Immediate Service</a>
+        <div class="map-ph">📍 Replace with Google Maps embed code</div>
+      </div>
+      <div class="cform reveal-r">
+        <div class="ftitle">Get Your Free Estimate</div>
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="(000) 000-0000"></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+        </div>
+        <div class="fg"><label>Service Needed</label>
+          <select><option>Select a Service</option><option>Emergency Plumbing</option><option>Leak Detection</option><option>Drain Cleaning</option><option>Pipe Repair</option><option>Water Heater</option><option>Bathroom Plumbing</option><option>Kitchen Plumbing</option><option>Sewer Line Repair</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Describe the Issue</label><textarea placeholder="Describe your plumbing issue or project..."></textarea></div>
+        <button class="fsub" onclick="alert('Thank you! We will contact you within 1 hour.')">Send My Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fg-main">
+      <div class="fbrand">
+        <a href="#" class="logo"><div class="logo-mark">🔧</div>Rapid<em>Flow</em></a>
+        <p>Your trusted local plumbing experts since 2009. Licensed, insured, and available 24/7 for all your plumbing needs.</p>
+        <div class="fsoc">
+          <a href="#">f</a><a href="#">in</a><a href="#">𝕏</a><a href="#">▶</a>
+        </div>
+      </div>
+      <div class="fcol"><h4>Services</h4><ul>
+        <li><a href="#services">Emergency Plumbing</a></li>
+        <li><a href="#services">Leak Detection</a></li>
+        <li><a href="#services">Drain Cleaning</a></li>
+        <li><a href="#services">Water Heater</a></li>
+        <li><a href="#services">Sewer Line</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Company</h4><ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Contact</h4><ul>
+        <li><a href="tel:+10000000000">(000) 000-0000</a></li>
+        <li><a href="mailto:info@rapidflowplumbing.com">Email Us</a></li>
+        <li><a href="#contact">Free Estimate</a></li>
+        <li><a href="#contact">Emergency Line</a></li>
+      </ul></div>
+    </div>
+    <div class="fbot">
+      <div class="fcopy">© 2025 <strong>RapidFlow Plumbing Services</strong>. All rights reserved.</div>
+      <div class="fcopy">Privacy Policy · Terms of Service</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/10000000000" class="wa-btn" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+function tf(btn){
+  const item=btn.closest('.fitem');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.fitem.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4)*.08+'s';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
